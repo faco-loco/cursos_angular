@@ -16,3 +16,7 @@ Hecho por Francisco Pástor.
 npm install
 ng serve --open
 ```
+
+## Captura
+
+![Cursos disponibles](image.png)
