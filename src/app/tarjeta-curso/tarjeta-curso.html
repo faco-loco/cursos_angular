@@ -1,5 +1,6 @@
 <article class="tarjeta" [class.agotado]="curso.cupos === 0">
   <div class="datos">
+    <button class="eliminar" (click)="eliminar()">Eliminar</button>
     <span class="icono">{{ curso.icono }}</span>
     <h2>{{ curso.nombre }}</h2>
     <p class="docente">{{ curso.docente }}</p>

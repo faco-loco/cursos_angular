@@ -3,8 +3,18 @@
   <p>Elige tu curso e inscríbete antes de que se acaben los cupos.</p>
 </header>
 
+<app-formulario-curso (agregado)="agregarCurso($event)" />
+
+<p class="total">Total de cursos: <strong>{{ cursos.length }}</strong></p>
+
 <section class="lista">
   @for (c of cursos; track c.id) {
-    <app-tarjeta-curso [curso]="c" />
+    <app-tarjeta-curso
+      [curso]="c"
+      [style.--color]="colores[c.id % colores.length]"
+      (eliminado)="eliminarCurso($event)"
+    />
+  } @empty {
+    <p class="vacio">No hay cursos todavía. Agrega el primero con el formulario.</p>
   }
 </section>

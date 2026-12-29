@@ -118,3 +118,27 @@ button:disabled {
 .agotado .icono {
   filter: grayscale(1);
 }
+
+/* boton eliminar en la esquina de arriba */
+.datos {
+  position: relative;
+}
+
+.eliminar {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 7px 14px;
+  border: 1px solid white;
+  background: transparent;
+  font-size: 14px;
+}
+
+.eliminar:hover {
+  background: white;
+  color: #17252e;
+}
+
+.eliminar:focus-visible {
+  outline-color: white;
+}
