@@ -1,0 +1,120 @@
+/* la tarjeta parece un boleto: arriba los datos y abajo el talon */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+  transition: transform 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+}
+
+/* parte de arriba con el color del curso */
+.datos {
+  flex: 1;
+  padding: 24px 24px 30px;
+  background: var(--color);
+  color: white;
+}
+
+.icono {
+  font-size: 44px;
+  line-height: 1;
+}
+
+h2 {
+  margin: 18px 0 6px;
+  font-size: 25px;
+  line-height: 1.15;
+}
+
+.docente {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* talon de abajo con la linea cortada */
+.talon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px;
+  border-top: 3px dashed #dfe7ea;
+}
+
+/* los dos huecos de los lados, del color del fondo */
+.talon::before,
+.talon::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #dfe7ea;
+}
+
+.talon::before {
+  left: -12px;
+}
+
+.talon::after {
+  right: -12px;
+}
+
+.cupos,
+.sin-cupos {
+  margin: 0;
+  font-size: 17px;
+}
+
+.cupos strong {
+  font-size: 28px;
+  color: var(--color);
+}
+
+.sin-cupos {
+  font-weight: bold;
+  color: #a3271c;
+}
+
+/* boton */
+button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color);
+  color: white;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  filter: brightness(1.2);
+}
+
+button:focus-visible {
+  outline: 3px solid #17252e;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  background: #d3dade;
+  color: #56666f;
+  cursor: not-allowed;
+}
+
+/* cuando ya no hay cupos la parte de arriba se pone gris */
+.agotado .datos {
+  background: #5c6b73;
+}
+
+.agotado .icono {
+  filter: grayscale(1);
+}

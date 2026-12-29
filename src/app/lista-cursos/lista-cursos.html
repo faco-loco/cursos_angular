@@ -1,0 +1,10 @@
+<header>
+  <h1>Cursos disponibles</h1>
+  <p>Elige tu curso e inscríbete antes de que se acaben los cupos.</p>
+</header>
+
+<section class="lista">
+  @for (c of cursos; track c.id) {
+    <app-tarjeta-curso [curso]="c" />
+  }
+</section>
